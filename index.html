@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятор Маркерів - ООП Проект</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖍️ Симулятор Маркерів</h1>
+            <p>Демонстрація об'єктно-орієнтованого програмування</p>
+        </header>
+
+        <div class="demo-section">
+            <div class="marker-demo">
+                <h2>🖊️ Простий Маркер</h2>
+                <div class="marker-info">
+                    <div class="marker-visual blue-marker">
+                        <div class="ink-level" id="simple-ink"></div>
+                    </div>
+                    <div class="marker-details">
+                        <p><strong>Колір:</strong> <span id="simple-color">Синій</span></p>
+                        <p><strong>Рівень чорнила:</strong> <span id="simple-percentage">10%</span></p>
+                    </div>
+                </div>
+                <div class="controls">
+                    <input type="text" id="simple-text" placeholder="Введіть текст для друку...">
+                    <button onclick="printWithSimpleMarker()">Друкувати</button>
+                </div>
+            </div>
+
+            <div class="marker-demo">
+                <h2>🔄 Заправлячий Маркер</h2>
+                <div class="marker-info">
+                    <div class="marker-visual red-marker">
+                        <div class="ink-level" id="refill-ink"></div>
+                    </div>
+                    <div class="marker-details">
+                        <p><strong>Колір:</strong> <span id="refill-color">Червоний</span></p>
+                        <p><strong>Рівень чорнила:</strong> <span id="refill-percentage">5%</span></p>
+                    </div>
+                </div>
+                <div class="controls">
+                    <input type="text" id="refill-text" placeholder="Введіть текст для друку...">
+                    <button onclick="printWithRefillMarker()">Друкувати</button>
+                    <div class="refill-controls">
+                        <input type="number" id="refill-amount" placeholder="Кількість чорнила" min="1" max="100" value="20">
+                        <button onclick="refillMarker()" class="refill-btn">Заправити</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <h3>📝 Результати виконання:</h3>
+            <div class="console-output" id="output"></div>
+            <button onclick="clearOutput()" class="clear-btn">Очистити</button>
+        </div>
+
+        <div class="demo-buttons">
+            <button onclick="runAutoDemo()" class="demo-btn">🎯 Запустити автоматичну демонстрацію</button>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
